@@ -9,6 +9,9 @@ using UnityEngine;
 
 /*
  * <사용자 정보>
+ * 핸드폰 번호
+ * 포인트 
+ * 카카오톡? 
  */
 /*
  * <호선 정보>
@@ -34,22 +37,81 @@ public class ControlFireBase : SingletonMonoBehaviour<ControlFireBase>
     {
         db = FirebaseFirestore.DefaultInstance;
     }
-    public void WriteData()
+    public void WriteDataSeat()
     {
-        Debug.Log("SSSS Firebase Add Data.");
-        DocumentReference docRef = db.Collection("Seat").Document("Data");
+        DocumentReference docRef = db.Collection(CommonStruct.Instance.lineInfo.Line).Document(CommonStruct.Instance.lineInfo.LastStation);
         Dictionary<string, object> user = new Dictionary<string, object>
         {
-                { "Line", "3" },
-                { "Position", "2-3" },
-                { "Seat", "Seat" },
-                { "LastStation", "강남" },
+                { "UserInfoID", CommonStruct.Instance.lineInfo.UserInfoID },
+                { "Line", CommonStruct.Instance.lineInfo.Line },
+                { "LineDetail", CommonStruct.Instance.lineInfo.LineDetail },
+                { "LineDirection", CommonStruct.Instance.lineInfo.LineDirection },
+                { "Seat", CommonStruct.Instance.lineInfo.Seat },
+                { "LastStation", CommonStruct.Instance.lineInfo.LastStation },
+                { "InsertTime", CommonStruct.Instance.lineInfo.InsertTime },
         };
         docRef.SetAsync(user).ContinueWithOnMainThread(task => {
                 Debug.Log("Added data to the alovelace document in the users collection.");
         });
     }
 
+    public void ReadSeat()
+    {
+        CollectionReference usersRef = db.Collection(CommonStruct.Instance.lineInfo.Line);
+        CommonStruct.Instance.lineInfoSelectList.Clear();
+            
+        usersRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
+        {
+            QuerySnapshot snapshot = task.Result;
+            foreach (DocumentSnapshot document in snapshot.Documents)
+            {
+                Debug.Log(String.Format("User: {0}", document.Id));
+                Dictionary<string, object> documentDictionary = document.ToDictionary();
+                
+                CommonStruct.LineInfo lineInfo = new CommonStruct.LineInfo();
+                
+                if (documentDictionary.ContainsKey("UserInfoID"))
+                {
+                    lineInfo.UserInfoID = int.Parse(documentDictionary["UserInfoID"].ToString());
+                }
+                
+                if (documentDictionary.ContainsKey("Line"))
+                {
+                    lineInfo.Line = documentDictionary["Line"].ToString();
+                }
+                if (documentDictionary.ContainsKey("LineDetail"))
+                {
+                    lineInfo.LineDetail = documentDictionary["LineDetail"].ToString();
+                }
+                if (documentDictionary.ContainsKey("LineDirection"))
+                {
+                    lineInfo.LineDirection = documentDictionary["LineDirection"].ToString();
+                }
+                if (documentDictionary.ContainsKey("Seat"))
+                {
+                    lineInfo.Seat = documentDictionary["Seat"].ToString();
+                }
+                if (documentDictionary.ContainsKey("LastStation"))
+                {
+                    lineInfo.LastStation = documentDictionary["LastStation"].ToString();
+                }
+                if (documentDictionary.ContainsKey("InsertTime"))
+                {
+                    lineInfo.InsertTime = DateTime.Parse(documentDictionary["InsertTime"].ToString());
+                }
+                
+                
+                CommonStruct.Instance.lineInfoSelectList.Add(lineInfo);
+                print(document);
+                // Debug.Log(String.Format("First: {0}", documentDictionary["First"]));
+                //
+                // Debug.Log(String.Format("Last: {0}", documentDictionary["Last"]));
+                // Debug.Log(String.Format("Born: {0}", documentDictionary["Born"]));
+            }
+
+            Debug.Log("Read all data from the users collection.");
+        });
+    }
     public void WriteData2()
     {
         DocumentReference docRef = db.Collection("users").Document("aturing");
