@@ -1,0 +1,12 @@
+Logs/
+Library/
+Temp/
+Packages/
+*.csproj
+*.spp
+*.tif
+*.psd
+TextMesh Pro/
+Font/
+Store/
+Assets/GreenForest/PostProcessing/Textures/Lens Dirt/LensDirt02.png
