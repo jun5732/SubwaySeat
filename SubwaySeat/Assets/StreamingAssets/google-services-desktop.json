@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "997513945009",
+    "project_id": "subwayseat-83cd3",
+    "storage_bucket": "subwayseat-83cd3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:997513945009:android:2b63af4352eefda1b56790",
+        "android_client_info": {
+          "package_name": "com.jgHoldings.SubwaySeat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAV6duZQF2dW0vJv4n8i53wei1nlhOMgCA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
